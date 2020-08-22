@@ -1,26 +1,28 @@
 # IoT2020
 ## Introduction
 
-This project develops a smart painting preservation system, for the monitoring of humidity values and temperature gaps over a large painted area (e.g. a fresco or a murales).
+This project develops a smart painting preservation system, for the monitoring of humidity values and temperature gaps in a museum room.
 
-The devices interface with a cloud application, collecting data from the sensors and allowing the user to change the actuators' status through a command line interface.
+Each painting is endowed with:
+* a thermostat (temperature sensor) sensing temperature gaps, due e.g. to many tourist crowding in front of the same artwork.
+* a humidity sensor registering continually humidity values.
+* an actuator switching on and off a local dehumidifier.
+
+We suppose that in each room is present one or more cooling systems; each cooling system has an actuator registering in an Observer scheme to the thermostats of the paintings which are closer to them. Every actuator can switch on or off the cooling system automatically, upon the detection of a temperature gap in one or more of its observees.
 
 ![Network](https://github.com/dariamaggi/IoT2020/blob/master/img/networks4.jpg)
 
-Each **humidity device** is made up of: 
+This brings to energy saving (as the cooling systems are only active for the amount of time necessary, and only in the affected zones).
 
-* a _humidity sensor_, collecting humidity information over the area of its competence. The humidity is expressed as a percentage (0-100%). Over 50%, the humidity rate is considered to be dangerous for the conservation of the painting.
+The humidity actuator controls a local dehumidifier, flipping it ON or OFF. The humidity is expressed as a percentage (0-100%). Over 50%, the humidity rate is considered to be dangerous for the conservation of the painting.
 
-* a _humidity actuator_, controlling a local dehumidifier, flipping it ON or OFF.
+The temperature sensor checks the temperature and analyzing the gap between the current value and the latest one registered in the system. 
 
-Each **temperature device** is made up of: 
-
-* a _temperature sensor_, checking the temperature and analyzing the gap between the current value and the latest one registered in the system. Celsius grades are represented as _double_ values of form 00.00. A temperature gap higher than 0.25 in the time interval is considered to be dangerous for the conservation of the painting.
-
-* a _temperature actuator_, controlling a local cooling valve, flipping it ON or OFF.
+Celsius grades are represented as _double_ values of form 00.00. If the gap is higher than 0.25, in a given time interval, then is considered to be dangerous for the conservation of the painting.
 
 All the nodes are managed by a _local border router_.
 
+## Application
 ## Simulation
 ## Implementation
 ## IoT2020
