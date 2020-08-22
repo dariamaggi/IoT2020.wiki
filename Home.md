@@ -75,3 +75,6 @@ Its attributes are the path of the node (_nodePath_) and its address (_nodeAddre
 ```
 Its core method is the _getNodeURI_, returning the node URI, which is composed as follows:
 ```
+coap://[NODE ADDRESS]:5683/NODEPATH
+```
+Both the sensor (HumiditySensor, TemperatureSensor) and the actuator(Dehumidifier, Cooling) classes extend Node.java.
