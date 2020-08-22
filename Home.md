@@ -1,5 +1,27 @@
 # IoT2020
+## Introduction
 
+This project develops a smart painting preservation system, for the monitoring of humidity values and temperature gaps over a large painted area (e.g. a fresco or a murales).
+
+The devices interface with a cloud application, collecting data from the sensors and allowing the user to change the actuators' status through a command line interface.
+
+![Network](https://github.com/dariamaggi/IoT2020/blob/master/img/networks4.jpg)
+
+Each **humidity device** is made up of: 
+
+* a _humidity sensor_, collecting humidity information over the area of its competence. The humidity is expressed as a percentage (0-100%). Over 50%, the humidity rate is considered to be dangerous for the conservation of the painting.
+
+* a _humidity actuator_, controlling a local dehumidifier, flipping it ON or OFF.
+
+Each **temperature device** is made up of: 
+
+* a _temperature sensor_, checking the temperature and analyzing the gap between the current value and the latest one registered in the system. Celsius grades are represented as _double_ values of form 00.00. A temperature gap higher than 0.25 in the time interval is considered to be dangerous for the conservation of the painting.
+
+* a _temperature actuator_, controlling a local cooling valve, flipping it ON or OFF.
+
+All the nodes are managed by a _local border router_.
+
+## Simulation
 ## Implementation
 ## IoT2020
 
