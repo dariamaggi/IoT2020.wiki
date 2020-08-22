@@ -6,8 +6,11 @@
 ### MainApp.java 
 
 It contains the command line interface.
+
 First of all, the server (a _ServerResource_ instance) is run.
-The commands available to the user are:
+
+Then, it shows the available commands to the user: 
+
 * **show resources** - get resources present in the system
 * **show humidity sensors** - show humidity sensors present in the system
 * **show temperature sensors** - show temperature sensors present in the system
@@ -62,4 +65,13 @@ String code = response.getCode().toString();
 sensor.setActive(status);
 return true;
 ```
-               
+## Node.java
+Node.java class contains the representation of a device. 
+
+Its attributes are the path of the node (_nodePath_) and its address (_nodeAddress_).
+```
+   private String nodePath;
+   private String nodeAddress      
+```
+Its core method is the _getNodeURI_, returning the node URI, which is composed as follows:
+```
