@@ -4,7 +4,9 @@
 ## IoT2020
 
 ### MainApp.java 
+
 It contains the command line interface.
+First of all, the server (a _ServerResource_ instance) is run.
 The commands available to the user are:
 * **show resources** - get resources present in the system
 * **show humidity sensors** - show humidity sensors present in the system
