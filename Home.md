@@ -8,7 +8,9 @@ Each painting is endowed with:
 * a humidity sensor registering continually humidity values.
 * an actuator switching on and off a local dehumidifier.
 
-We suppose that in each room is present one or more cooling systems; each cooling system has an actuator registering in an Observer scheme to the thermostats of the paintings which are closer to them. Every actuator can switch on or off the cooling system automatically, upon the detection of a temperature gap in one or more of its observees.
+We suppose that in each room there are present one or more cooling systems; each cooling system has an actuator registering in an Observer scheme to the thermostats of the paintings which are closer to them. Every actuator can switch on or off the cooling system automatically, upon the detection of a temperature gap in one or more of its observees.
+
+Likewise, each humidity sensor is the observee of an actuator (in a one-to-one relationship), which controls the associated dehumidifier.
 
 ![Network](https://github.com/dariamaggi/IoT2020/blob/master/img/networks4.jpg)
 
