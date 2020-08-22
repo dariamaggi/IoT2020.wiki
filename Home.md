@@ -65,7 +65,7 @@ String code = response.getCode().toString();
 sensor.setActive(status);
 return true;
 ```
-## Node.java
+### Node.java
 Node.java class contains the representation of a device. 
 
 Its attributes are the path of the node (_nodePath_) and its address (_nodeAddress_).
@@ -78,3 +78,5 @@ Its core method is the _getNodeURI_, returning the node URI, which is composed a
 coap://[NODE ADDRESS]:5683/NODEPATH
 ```
 Both the sensor (HumiditySensor, TemperatureSensor) and the actuator(Dehumidifier, Cooling) classes extend Node.java.
+
+### HumiditySensor.java
