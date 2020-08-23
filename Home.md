@@ -1,7 +1,7 @@
 # IoT2020
 ## Index
 * [Introduction](https://github.com/dariamaggi/IoT2020/wiki#introduction)
-* [Application](https://github.com/dariamaggi/IoT2020/wiki#application)
+* Command Line Interface
 * [Simulation](https://github.com/dariamaggi/IoT2020/wiki#simulation)
 * [Implementation](https://github.com/dariamaggi/IoT2020/wiki#implementation) 
    * [MainApp.java](https://github.com/dariamaggi/IoT2020/wiki#mainappjava)
@@ -37,10 +37,10 @@ Celsius grades are represented as _double_ values of form 00.00. If the gap is h
 
 All the nodes are managed by a _local border router_.
 
-## Application
+## Command Line Interface
 ## Simulation
 ## Implementation
-## IoT2020
+## app
 
 ### MainApp.java 
 
