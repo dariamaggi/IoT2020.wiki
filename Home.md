@@ -14,7 +14,9 @@ Likewise, each humidity sensor is the observee of an actuator (in a one-to-one r
 
 ![Network](https://github.com/dariamaggi/IoT2020/blob/master/img/networks4.jpg)
 
-This brings to energy saving (as the cooling systems are only active for the amount of time necessary, and only in the affected zones).
+The main advantages of this solution are
+ * a better energy management, as cooling system adjust their operating temperature only in the affected zones and for a certain amount of time.
+ *  a punctual and local solution for monitoring painting deterioration.
 
 The humidity actuator controls a local dehumidifier, flipping it ON or OFF. The humidity is expressed as a percentage (0-100%). Over 50%, the humidity rate is considered to be dangerous for the conservation of the painting.
 
