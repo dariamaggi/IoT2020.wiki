@@ -116,9 +116,37 @@ Its core method is the _getNodeURI_, returning the node URI, which is composed a
 ```
 coap://[NODE ADDRESS]:5683/NODEPATH
 ```
-Both the sensor (HumiditySensor, TemperatureSensor) and the actuator(Dehumidifier, Cooling) classes extend Node.java.
+Both the sensor (_HumiditySensor_, _TemperatureSensor_) and the actuator(_Dehumidifier_, _Cooling_) classes extend class _Node_.
 
 ### HumiditySensor.java
+_HumiditySensor_ extends class _Node_.
+
+Its core responsability is to keep track of the latest _N_ values of humidity registered. Humidity is supposed to vary between a _lower, higher_ thresold. For the sake of the simulation, it has been supposed that humidity should vary between 40 and 50%.
+
+In the simulation it as been supposed N=10. The value list is updated as follows
+```
+int valuesLimit = 10;
+if (list.size() > valuesLimit)
+            list.remove(0);
+```
+### TemperatureSensor.java
+
+Its core responsability is to keep track of the last two values of temperature, in order to compute the gap. The danger threshold, over which the cooling system should be triggered, is defined as _dangerGap_.
+```
+private ArrayList<String> temperature = new ArrayList<String>(); 
+private Double dangerGap;
+
+```
+The _temperature_ list is updated as follows:
+```
+public void addTemperatureValue(String currentTemperature){
+            temperature.add(currentTemperature);
+            Integer limit = 10;
+            if (temperature.size() > limit)
+                temperature.remove(0);
+        }
+```
+### TemperatureSensor.java
 
 ## Sources
 * Maksimovic, Mirjana & Cosovic, Marijana. (2019). [Preservation of Cultural Heritage Sites using IoT.](https://www.researchgate.net/publication/333229245_Preservation_of_Cultural_Heritage_Sites_using_IoT) 1-4. 10.1109/INFOTEH.2019.8717658. 
