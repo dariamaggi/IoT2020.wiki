@@ -122,3 +122,4 @@ Both the sensor (HumiditySensor, TemperatureSensor) and the actuator(Dehumidifie
 
 ## Sources
 * Maksimovic, Mirjana & Cosovic, Marijana. (2019). [Preservation of Cultural Heritage Sites using IoT.](https://www.researchgate.net/publication/333229245_Preservation_of_Cultural_Heritage_Sites_using_IoT) 1-4. 10.1109/INFOTEH.2019.8717658. 
+* Piccialli, Francesco & Chianese, Angelo. (2014). [Designing a Smart Museum: When Cultural Heritage Joins IoT.](https://www.researchgate.net/publication/333229245_Preservation_of_Cultural_Heritage_Sites_using_IoT) 10.1109/NGMAST.2014.21. 
