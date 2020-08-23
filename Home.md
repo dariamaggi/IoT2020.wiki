@@ -7,6 +7,7 @@
    * [MainApp.java](https://github.com/dariamaggi/IoT2020/wiki#mainappjava)
    * [Node.java](https://github.com/dariamaggi/IoT2020/wiki#nodejava)
    * [HumiditySensor.java](https://github.com/dariamaggi/IoT2020/wiki#humiditysensorjava)
+* Sources
 
 
 ## Introduction
@@ -118,3 +119,6 @@ coap://[NODE ADDRESS]:5683/NODEPATH
 Both the sensor (HumiditySensor, TemperatureSensor) and the actuator(Dehumidifier, Cooling) classes extend Node.java.
 
 ### HumiditySensor.java
+
+## Sources
+* Maksimovic, Mirjana & Cosovic, Marijana. (2019). [Preservation of Cultural Heritage Sites using IoT.](https://www.researchgate.net/publication/333229245_Preservation_of_Cultural_Heritage_Sites_using_IoT) 1-4. 10.1109/INFOTEH.2019.8717658. 
