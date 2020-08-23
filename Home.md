@@ -1,5 +1,10 @@
 # IoT2020
-## Introduction
+## Index
+* [Introduction](https://github.com/dariamaggi/IoT2020/wiki#introduction)
+* Application
+* Simulation
+* Implementation
+* Introduction
 
 This project develops a smart painting preservation system, for the monitoring of humidity values and temperature gaps in a museum room.
 
