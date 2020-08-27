@@ -12,24 +12,18 @@
 
 ## Introduction
 
-This project develops a smart painting preservation system, for the monitoring of humidity values and temperature gaps in a museum room.
+This project develops a smart painting preservation system, for the monitoring temperature gaps in a museum room.
 
-Each painting is endowed with:
-* a thermostat (temperature sensor) sensing temperature gaps, due e.g. to many tourist crowding in front of the same artwork.
-* a humidity sensor registering continually humidity values.
-* an actuator switching on and off a local dehumidifier.
+Each painting is endowed with a thermostat (temperature sensor) sensing temperature gaps, due e.g. to many tourist crowding in front of the same artwork.
 
 We suppose that in each room there are present one or more cooling systems; each cooling system has an actuator registering in an Observer scheme to the thermostats of the paintings which are closer to them. Every actuator can trigger the increase or decrease of the operating temperaure of a cooling system automatically, upon the detection of a temperature gap in one or more of its observees.
 
-Likewise, each humidity sensor is the observee of an actuator (in a one-to-one relationship), which controls the associated dehumidifier.
 
 ![Network](https://github.com/dariamaggi/IoT2020/blob/master/img/networks4.jpg)
 
 The main advantages of this solution are
  * a better energy management, as cooling system adjust their operating temperature only in the affected zones and for a certain amount of time.
  *  a punctual and local solution for monitoring painting deterioration.
-
-The humidity actuator controls a local dehumidifier, flipping it ON or OFF. The humidity is expressed as a percentage (0-100%). Over 50%, the humidity rate is considered to be dangerous for the conservation of the painting.
 
 The temperature sensor checks the temperature and analyzing the gap between the current value and the latest one registered in the system. 
 
@@ -51,12 +45,8 @@ First of all, the server (a _ServerResource_ instance) is run.
 Then, it shows the available commands to the user: 
 
 * **show resources** - get resources present in the system
-* **show humidity sensors** - show humidity sensors present in the system
 * **show temperature sensors** - show temperature sensors present in the system
-* **show dehumidifiers** - show dehumidifiers present in the system
 * **show cooling** - show cooling actuators present in the system
-* **start dehumidifiers** - start a dehumidifier (if not already active)
-* **stop dehumidifiers** - stop a dehumidifier (if not already idle)
 * **start cooling** - start a cooling system (if not already active)
 * **stop cooling system** - stop a cooling system (if not already idle)
 * **help** - shows the command list
@@ -79,16 +69,16 @@ case "start dehumidifier":
    }
    break;
 ```
-Likewise, in order to stop an actuator, the _changeDehumidifierStatus_ is invoked, specifying both "non active" and _false_ parameters.
+Likewise, in order to stop an actuator, the _changeCoolingStatus_ is invoked, specifying both "non active" and _false_ parameters.
 
 ```
-case "stop dehumidifier": 
-   listDehumidifiers();
+case "stop cooling": 
+   listCoolingSystems();
    index = new Scanner(System.in).nextInt();
    if (index >= 0 && inde x<= dehumidifiers.size()){
-      Boolean status=dehumidifiers.get(index).checkActive();
+      Boolean status=coolers.get(index).checkActive();
       if(!status){
-         Boolean result=changeDehumidifierStatus(dehumidifiers.get(index),"non active",false);
+         Boolean result=changeCoolingStatus(coolers.get(index),"non active",false);
          System.out.println(result?"Cooling system disactivated":"Attention! Cooling system not disactivated");
          }
          else
@@ -96,7 +86,7 @@ case "stop dehumidifier":
    }
    break;
 ```
-Method _changeDehumidifierStatus_ is responsible for forwarding a POST request to set the operating status of the actuator to a _status_ status.
+Method _changeCoolerStatus_ is responsible for forwarding a POST request to set the operating status of the actuator to a _status_ status.
 ```
 CoapResponse response = client.post("state=" + state, MediaTypeRegistry.TEXT_PLAIN);
 String code = response.getCode().toString();
@@ -116,19 +106,9 @@ Its core method is the _getNodeURI_, returning the node URI, which is composed a
 ```
 coap://[NODE ADDRESS]:5683/NODEPATH
 ```
-Both the sensor (_HumiditySensor_, _TemperatureSensor_) and the actuator(_Dehumidifier_, _Cooling_) classes extend class _Node_.
+Both the sensor (_TemperatureSensor_) and the actuator(_Cooling_) classes extend class _Node_.
 
-### HumiditySensor.java
-_HumiditySensor_ extends class _Node_.
 
-Its core responsability is to keep track of the latest _N_ values of humidity registered. Humidity is supposed to vary between a _lower, higher_ thresold. For the sake of the simulation, it has been supposed that humidity should vary between 40 and 50%.
-
-In the simulation it as been supposed N=10. The value list is updated as follows
-```
-int valuesLimit = 10;
-if (list.size() > valuesLimit)
-            list.remove(0);
-```
 ### TemperatureSensor.java
 
 Its core responsability is to keep track of the last two values of temperature, in order to compute the gap. The danger threshold, over which the cooling system should be triggered, is defined as _dangerGap_.
@@ -146,7 +126,6 @@ public void addTemperatureValue(String currentTemperature){
                 temperature.remove(0);
         }
 ```
-### TemperatureSensor.java
 
 ## Sources
 * Maksimovic, Mirjana & Cosovic, Marijana. (2019). [Preservation of Cultural Heritage Sites using IoT.](https://www.researchgate.net/publication/333229245_Preservation_of_Cultural_Heritage_Sites_using_IoT) 1-4. 10.1109/INFOTEH.2019.8717658. 
