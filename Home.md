@@ -14,16 +14,17 @@
 
 This project develops a smart temperature monitoring system for a datacenter.
 Each rack of the datacenter is endowed with a thermostat (temperature sensor) sensing both current temperature and temperature gaps-
-Each thermostat is paired with a 
+Each thermostat is paired with a cooling actuator in order to switch a cooling system ON/OFF.
+
 ![Network](https://github.com/dariamaggi/IoT2020/blob/master/img/networks4.jpg)
 
 The main advantages of this solution are
  * a better energy management, as cooling system adjust their operating temperature only in the affected zones and for a certain amount of time.
- *  a punctual and local solution for monitoring painting deterioration.
+ *  a punctual and local solution for monitoring temperature gaps.
 
 The temperature sensor checks the temperature and analyzing the gap between the current value and the latest one registered in the system. 
 
-Celsius grades are represented as _double_ values of form 00.00. If the gap is higher than 0.25, in a given time interval, then is considered to be dangerous for the conservation of the painting.
+Celsius grades are represented as _double_ values of form 00.00. If the gap is higher than an hard-coded thresold, in a given time interval, then is considered to be dangerous for the conservation of the rack.
 
 All the nodes are managed by a _local border router_.
 
