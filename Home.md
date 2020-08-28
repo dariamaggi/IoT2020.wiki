@@ -6,19 +6,15 @@
 * [Implementation](https://github.com/dariamaggi/IoT2020/wiki#implementation) 
    * [MainApp.java](https://github.com/dariamaggi/IoT2020/wiki#mainappjava)
    * [Node.java](https://github.com/dariamaggi/IoT2020/wiki#nodejava)
-   * [HumiditySensor.java](https://github.com/dariamaggi/IoT2020/wiki#humiditysensorjava)
+
 * Sources
 
 
 ## Introduction
 
-This project develops a smart painting preservation system, for the monitoring temperature gaps in a museum room.
-
-Each painting is endowed with a thermostat (temperature sensor) sensing temperature gaps, due e.g. to many tourist crowding in front of the same artwork.
-
-We suppose that in each room there are present one or more cooling systems; each cooling system has an actuator registering in an Observer scheme to the thermostats of the paintings which are closer to them. Every actuator can trigger the increase or decrease of the operating temperaure of a cooling system automatically, upon the detection of a temperature gap in one or more of its observees.
-
-
+This project develops a smart temperature monitoring system for a datacenter.
+Each rack of the datacenter is endowed with a thermostat (temperature sensor) sensing both current temperature and temperature gaps-
+Each thermostat is paired with a 
 ![Network](https://github.com/dariamaggi/IoT2020/blob/master/img/networks4.jpg)
 
 The main advantages of this solution are
