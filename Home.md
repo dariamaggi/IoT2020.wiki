@@ -63,15 +63,27 @@ sensor.setActive(status);
 return true;
 ```
 An auxiliary inner class _CommandLineTable_ is used for printing out the resource list in a table output.
-### Node.java
-Node.java class contains the representation of a device. 
+```
+public printResource(ArrayList<String> list){
+   CommandLineTable st = new CommandLineTable();            
+   st.setShowVerticalLines(true);
+   st.setHeaders("Resource", "Address", "Path", "Status");//
+   for(int i = 0; i < list.size(); i++){
+      String elem = list.get(i);
+      st.addRow(elem.getAddress() , elem.getPath(), elem.checkActive()? "active":"idle");
+      }
+            st.print();
+   }
+```
+### Sensor.java
+Sensor.java class contains the representation of a device. 
 
 Its attributes are the path of the node (_nodePath_) and its address (_nodeAddress_).
 ```
    private String nodePath;
    private String nodeAddress      
 ```
-Its core method is the _getNodeURI_, returning the node URI, which is composed as follows:
+Its core method is the _getURI_, returning the node URI, which is composed as follows:
 ```
 coap://[NODE ADDRESS]:5683/NODEPATH
 ```
