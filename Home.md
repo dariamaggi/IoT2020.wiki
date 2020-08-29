@@ -5,8 +5,9 @@
 * [Simulation](https://github.com/dariamaggi/IoT2020/wiki#simulation)
 * [Implementation](https://github.com/dariamaggi/IoT2020/wiki#implementation) 
    * [MainApp.java](https://github.com/dariamaggi/IoT2020/wiki#mainappjava)
-   * [Node.java](https://github.com/dariamaggi/IoT2020/wiki#nodejava)
-
+   * [Sensor.java](https://github.com/dariamaggi/IoT2020/wiki#sensorjava)
+   * [Thermostat.java](https://github.com/dariamaggi/IoT2020/wiki#thermostatjava)
+   * [Cooling.java](https://github.com/dariamaggi/IoT2020/wiki#coolingjava)
 * Sources
 
 
@@ -103,27 +104,26 @@ Its core method is the _getNodeURI_, returning the node URI, which is composed a
 ```
 coap://[NODE ADDRESS]:5683/NODEPATH
 ```
-Both the sensor (_TemperatureSensor_) and the actuator(_Cooling_) classes extend class _Node_.
+Both the sensor (_TemperatureSensor_) and the actuator(_Cooling_) classes extend class _Sensor_.
 
 
-### TemperatureSensor.java
-
-Its core responsability is to keep track of the last two values of temperature, in order to compute the gap. The danger threshold, over which the cooling system should be triggered, is defined as _dangerGap_.
+### Thermostat.java
+Class _Thermostat_ extendes class _Sensor_, adding to it the responsability of keeping track of temperature values.
 ```
-private ArrayList<String> temperature = new ArrayList<String>(); 
-private Double dangerGap;
+private ArrayList<String> temperatureValues = new ArrayList<String>();
+```
+Capacity of _temperatureValues_ is capped at MAX_CAPACITY (hard-coded threshold). However, since the values of interest are the last sensed temperature and the latest to be added to the list, _getter_ and _setter_ methods are provided not only for the list as a whole, but also for the last registered value:
+```
+public String getLastValue();
+public void setLastValues(String value);
+```
+## Cooling.java
 
+Class _Cooling_ extends class _Sensor_, adding to it the responsability of tracking whether the cooling system is _active_ or _idle_. By default, the system is supposed to be idle, and thus _status_ is set to _false_. Setter and getter methods are exposed.
 ```
-The _temperature_ list is updated as follows:
-```
-public void addTemperatureValue(String currentTemperature){
-            temperature.add(currentTemperature);
-            Integer limit = 10;
-            if (temperature.size() > limit)
-                temperature.remove(0);
-        }
+private Boolean status = false;
 ```
 
-## Sources
-* Maksimovic, Mirjana & Cosovic, Marijana. (2019). [Preservation of Cultural Heritage Sites using IoT.](https://www.researchgate.net/publication/333229245_Preservation_of_Cultural_Heritage_Sites_using_IoT) 1-4. 10.1109/INFOTEH.2019.8717658. 
-* Piccialli, Francesco & Chianese, Angelo. (2014). [Designing a Smart Museum: When Cultural Heritage Joins IoT.](https://www.researchgate.net/publication/333229245_Preservation_of_Cultural_Heritage_Sites_using_IoT) 10.1109/NGMAST.2014.21. 
+
+
+ 
