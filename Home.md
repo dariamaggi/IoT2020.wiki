@@ -8,6 +8,8 @@
    * [Sensor.java](https://github.com/dariamaggi/IoT2020/wiki#sensorjava)
    * [Thermostat.java](https://github.com/dariamaggi/IoT2020/wiki#thermostatjava)
    * [Cooling.java](https://github.com/dariamaggi/IoT2020/wiki#coolingjava)
+   
+
 * Sources
 
 
