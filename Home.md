@@ -1,7 +1,7 @@
 # IoT2020
 ## Index
 * [Introduction](https://github.com/dariamaggi/IoT2020/wiki#introduction)
-* Command Line Interface
+* [Command Line Interface](https://github.com/dariamaggi/IoT2020/wiki#commandlineinterface)
 * [Simulation](https://github.com/dariamaggi/IoT2020/wiki#simulation)
 * [Implementation](https://github.com/dariamaggi/IoT2020/wiki#implementation) 
    * [MainApp.java](https://github.com/dariamaggi/IoT2020/wiki#mainappjava)
