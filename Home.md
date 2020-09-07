@@ -5,7 +5,7 @@
 * [Simulation](https://github.com/dariamaggi/IoT2020/wiki#simulation)
 * [Implementation](https://github.com/dariamaggi/IoT2020/wiki#implementation) 
    * [MainApp.java](https://github.com/dariamaggi/IoT2020/wiki#mainappjava)
-   * [Sensor.java](https://github.com/dariamaggi/IoT2020/wiki#sensorjava)
+   * [Resource.java](https://github.com/dariamaggi/IoT2020/wiki#resourcejava)
    * [Thermostat.java](https://github.com/dariamaggi/IoT2020/wiki#thermostatjava)
    * [Cooling.java](https://github.com/dariamaggi/IoT2020/wiki#coolingjava)
    
@@ -76,8 +76,7 @@ public printResource(ArrayList<String> list){
             st.print();
    }
 ```
-### Sensor.java
-Sensor.java class contains the representation of a device. 
+### Resource.java
 
 Its attributes are the path of the node (_nodePath_) and its address (_nodeAddress_).
 ```
