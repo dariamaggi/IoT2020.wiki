@@ -33,7 +33,7 @@ All the nodes are managed by a _local border router_.
 
 ## Command Line Interface
 ## Simulation
-![Console](https://github.com/dariamaggi/IoT2020/blob/master/img/simulation.jpg)
+![Console](https://github.com/dariamaggi/IoT2020/blob/master/img/simulation.png)
 ## Implementation
 ## app
 
